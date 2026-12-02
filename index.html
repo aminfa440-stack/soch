@@ -40,7 +40,8 @@ box-shadow:0 0 0 9px rgba(255,255,255,.28),0 0 0 10px rgba(255,255,255,.5),0 20p
 .rbtn{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--border);color:var(--text);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .2s}
 .rbtn:active{transform:scale(.9)}.rbtn svg{width:19px;height:19px}
 .home-top,.page-head,.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.avatar-btn{width:46px;height:46px;border-radius:50%;padding:2px;background:var(--grad);box-shadow:0 6px 16px -4px var(--glow);cursor:pointer}
+.avatar-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2563EB,#7C3AED,#EC4899);color:#fff;cursor:pointer;flex:none}
+.avatar-btn svg{width:21px;height:21px;stroke:#fff;stroke-width:2}
 .greet{margin-top:clamp(34px,10vh,100px)}
 .g-sub{font-size:1.02rem;color:var(--muted);font-weight:500}
 .g-title{font-size:1.75rem;font-weight:500;line-height:1.5;margin-top:2px}
@@ -318,7 +319,7 @@ textarea::placeholder{color:var(--muted)}
 #drawer{position:absolute;top:0;bottom:0;right:0;width:80%;max-width:330px;z-index:56;display:flex;flex-direction:column;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 24px;background:var(--ombre),var(--surface);border-radius:8px 0 0 8px;box-shadow:-20px 0 60px -20px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .42s cubic-bezier(.3,.8,.25,1);overflow-y:auto}
 .drawer-open #scrim{opacity:1;visibility:visible;transition:opacity .3s}.drawer-open #drawer{transform:none}
 .d-head{display:flex;align-items:center;gap:12px;padding:2px 4px 18px;margin-bottom:8px;border-bottom:1px solid var(--border)}
-.avatar-btn .av-txt{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--text);font-family:"Vazirmatn","Vazir",system-ui,sans-serif;font-size:15px;font-weight:800;line-height:1}
+
 .d-name{font-weight:800;font-size:1rem}.d-sub{font-size:.78rem;color:var(--muted)}
 .d-item{display:flex;align-items:center;gap:14px;width:100%;padding:11px 10px;border-radius:8px;font-size:15px;font-weight:600;color:var(--text);text-align:start;transition:background .2s}.d-item:active{background:var(--accent-soft)}
 .d-ic{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.d-ic svg{width:19px;height:19px}
@@ -328,8 +329,8 @@ textarea::placeholder{color:var(--muted)}
 :root{--bg:#FAF9F6;--surface:#fff;--surface-2:#EFEEF4;--glass:#fff;--text:#101A3A;--muted:#6C7390;--border:#E3E2EA;--accent:#1B2F6E;--accent-2:#2B4A9E;--accent-3:#1FA79A;--accent-soft:rgba(27,47,110,.09);--grad:#1B2F6E;--glow:transparent;--shadow:none;--ombre:none;--aur1:transparent;--aur2:transparent;--gold:#C9A24B;--nav-h:calc(56px + env(safe-area-inset-bottom,0px))}
 [data-theme="dark"]{--bg:#0A1128;--surface:#111B3A;--surface-2:#18254D;--glass:#111B3A;--text:#EDEFF7;--muted:#8F9ABB;--border:#22305E;--accent:#7C9CE8;--accent-2:#5B7FD6;--accent-3:#35C4B5;--accent-soft:rgba(124,156,232,.14);--grad:#3457B5;--glow:transparent;--shadow:none;--ombre:none;--gold:#D9B35A}
 *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
-#app{height:var(--vvh,100dvh)!important;background:var(--bg)!important}
-@media(min-width:520px){#app{max-width:480px;border-radius:0!important;border:0!important;box-shadow:none!important;border-inline:1px solid var(--border)!important}}
+#app{height:100%!important;min-height:100vh;min-height:100dvh;background:var(--bg)!important}
+@media(min-width:520px){#app{max-width:480px;height:100%!important;border-radius:0!important;border:0!important;box-shadow:none!important;border-inline:1px solid var(--border)!important}}
 #chat-screen::before,.ho-halo,.ho-ring,.ho-core b,.ho-core::before,.ho-core::after,.glass-orb::after,.composer::before{display:none!important}
 .glass-orb{width:56px;height:56px;border-radius:12px!important;background:var(--accent)!important;box-shadow:none!important;animation:none!important}
 .hero-orb{width:84px;height:84px;animation:none!important}
@@ -361,7 +362,7 @@ textarea::placeholder{font-weight:300}
 .model::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-3)}
 .composer .send{grid-area:snd;width:36px;height:36px;border-radius:10px!important;background:var(--grad)!important;box-shadow:none!important}
 .send svg{width:18px;height:18px}
-#bnav{position:absolute;left:0;right:0;bottom:0;height:var(--nav-h);padding-bottom:env(safe-area-inset-bottom,0px);z-index:50;display:flex;background:var(--surface);border-top:1px solid var(--border)}
+#bnav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;bottom:0;height:var(--nav-h);padding-bottom:env(safe-area-inset-bottom,0px);z-index:50;display:flex;background:var(--surface);border-top:1px solid var(--border)}
 #bnav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:10.5px;font-weight:400;transition:color .15s}
 #bnav svg{width:20px;height:20px;stroke-width:1.6}
 #bnav button.on{color:var(--accent);font-weight:500}
@@ -387,9 +388,7 @@ body{font-weight:400;letter-spacing:0}
 #page-g .mo-settings-box{max-height:34vh;overflow-y:auto}
 #page-g .mo-speed-row span{white-space:nowrap}
 #page-g .mo-speed-row .mo-rng{min-width:0}
-#page-g .mo-mini{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:700;font-size:.9rem;display:grid;place-items:center}
-#page-g .mo-mini.auto{font-size:.64rem;font-weight:600;white-space:nowrap}
-#page-g .mo-mini.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
 
 /* ===== تاریخچه گفتگوها در منوی کناری ===== */
 .h-only{display:none}
@@ -972,14 +971,7 @@ body{font-weight:400;letter-spacing:0}
           <input type="range" class="mo-rng" id="mo-fscale" min="0.6" max="1.6" step="0.05" value="1">
           <span id="mo-fscale-val">۱۰۰٪</span>
         </div>
-        <div class="mo-speed-row">
-          <span>مدت ویدیو</span>
-          <button type="button" class="mo-mini" id="mo-dur-m" aria-label="کم کردن زمان">−</button>
-          <input type="range" class="mo-rng" id="mo-dur" min="3" max="30" step="1" value="8">
-          <button type="button" class="mo-mini" id="mo-dur-p" aria-label="زیاد کردن زمان">+</button>
-          <span id="mo-dur-val">۸ ث</span>
-          <button type="button" class="mo-mini auto" id="mo-dur-auto">خودکار</button>
-        </div>
+
       </div>
     </div>
 
@@ -1007,7 +999,7 @@ body{font-weight:400;letter-spacing:0}
 <div id="liveMusicBtn" class="live-music-btn"><button type="button" class="lm-main" aria-label="موزیک" title="موزیک"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button><div class="lm-bar right" id="lmBar"><button type="button" class="lm-play" aria-label="پخش"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button><button type="button" class="lm-stop" aria-label="توقف"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg></button></div></div>
 <audio id="liveRadioPlayer" preload="none"></audio>
 <div id="scrim" onclick="Drawer.close()"></div>
-<aside id="drawer" aria-label="منو"><div class="d-head"><div class="avatar-btn"><span id="header-avatar-text" class="av-txt">کا</span></div><div><div class="d-name">حساب کاربری</div></div></div><button class="d-item" type="button" onclick="Drawer.go(()=>openActivity('fontstory'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14 5 14M6 14h6M16 19l3-8 3 8M17 17h4"/></svg></span><span>فونت استوری</span></button><button class="d-item" type="button" onclick="Drawer.go(()=>openActivity('aksvario'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span>ریلزارو</span></button><div class="d-sep"></div><button class="d-item" type="button" onclick="Drawer.go(()=>Nav.to('settings'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span>تنظیمات و حالت روز / شب</span></button><button class="d-item" type="button" onclick="Drawer.go(()=>Toast.show('استودیو استوریو نسخه ۱۲.۰'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>درباره ما</span></button><div class="d-sep h-only"></div><div class="h-head h-only">تاریخچه گفتگوها</div><div class="h-list h-only" id="histList"></div></aside>
+<aside id="drawer" aria-label="منو"><div class="d-head" style="cursor:pointer" onclick="Drawer.go(()=>Toast.show('به زودی...'))"><div class="avatar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5a7 7 0 0 1 14 0"/></svg></div><div><div class="d-name">حساب کاربری</div></div></div><button class="d-item" type="button" onclick="Drawer.go(()=>openActivity('fontstory'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14 5 14M6 14h6M16 19l3-8 3 8M17 17h4"/></svg></span><span>فونت استوری</span></button><button class="d-item" type="button" onclick="Drawer.go(()=>openActivity('aksvario'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span>ریلزارو</span></button><div class="d-sep"></div><button class="d-item" type="button" onclick="Drawer.go(()=>Nav.to('settings'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span>تنظیمات و حالت روز / شب</span></button><button class="d-item" type="button" onclick="Drawer.go(()=>Toast.show('استودیو استوریو نسخه ۱۲.۰'))"><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>درباره ما</span></button><div class="d-sep h-only"></div><div class="h-head h-only">تاریخچه گفتگوها</div><div class="h-list h-only" id="histList"></div></aside>
 </div>
 <script>
 
@@ -3587,11 +3579,11 @@ try{var cr=JSON.parse(localStorage.getItem(CKEY)||'[]');
 CUS.forEach(function(n){T.push(cRow(n))});
 
 var RT=/[؀-ۿ]/,R={'9:16':[720,1280],'1:1':[720,720],'4:5':[720,900]};
-var S={i:0,text:'متن مورد نظر خود را بنویسید!',sig:'',ratio:'9:16',speed:1,fscale:1,dur:0,wm:1,font:''};
+var S={i:0,text:'متن مورد نظر خود را بنویسید!',sig:'',ratio:'9:16',speed:1,fscale:1,wm:1,font:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('mo_v2')||'{}'))}catch(e){}
 if(S.i>=T.length)S.i=0;
 if(!S.fscale)S.fscale=1;
-if(!S.dur)S.dur=0;
+delete S.dur;
 
 function rgb(h){if(h.length==4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
 function rgba(h,a){var c=rgb(h);return'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
@@ -3675,11 +3667,17 @@ function lay(){
    l.a.forEach(function(w){var c=rtl?xp-w.w/2:xp+w.w/2;xp+=(rtl?-1:1)*(w.w+sp);
     words.push({s:w.s,x:c,y:y+k*lh,i:gi++})})});
   sigY=y+(out.length-1)*lh+size*1.3;N=gi;
-  step=Math.min(.4/S.speed,17/Math.max(N-1,1));D=Math.max(3.2,.5+(N-1)*step+2.2);
+  var spd=Math.max(.4,S.speed||1);
+  step=.42/spd;
+  var animEnd=.5+Math.max(N-1,0)*step+.75;
+  if(S.sig)animEnd+=.65;
+  D=Math.max(3.2,animEnd+1.1/spd);
  }
- if(S.dur>0){D=S.dur;if(!isCredits)step=Math.min(.4/(S.speed||1),Math.max(.02,(D-2.7)/Math.max(N-1,1)))}
- if(t[8]==='intro3d'){i3step=Math.min(.4/(S.speed||1),2.6/Math.max(N-1,1));D=Math.max(S.dur>0?S.dur:0,I3T0+Math.max(N-1,0)*i3step+(S.sig?3.2:2.4))}
- if(typeof updDur==='function')updDur();
+ if(t[8]==='intro3d'){
+  var spd3=Math.max(.4,S.speed||1);
+  i3step=.38/spd3;
+  D=I3T0+Math.max(N-1,0)*i3step+(S.sig?2.6:1.9)/spd3;
+ }
 }
 
 /* =====================================================================
@@ -4031,7 +4029,7 @@ document.querySelectorAll('#page-g .mo-tab').forEach(function(tab){
 });
 
 /* مودال ویرایش متن */
-var tx=$('mo-text'),sg=$('mo-sig'),sp=$('mo-speed'),spVal=$('mo-speed-val'),fs=$('mo-fscale'),fsVal=$('mo-fscale-val'),durEl=$('mo-dur'),durVal=$('mo-dur-val'),durM=$('mo-dur-m'),durP=$('mo-dur-p'),durAuto=$('mo-dur-auto'),wm=$('mo-wm'),rb=document.querySelectorAll('#page-g [data-r]');
+var tx=$('mo-text'),sg=$('mo-sig'),sp=$('mo-speed'),spVal=$('mo-speed-val'),fs=$('mo-fscale'),fsVal=$('mo-fscale-val'),wm=$('mo-wm'),rb=document.querySelectorAll('#page-g [data-r]');
 tx.value=S.text;sg.value=S.sig;sp.value=S.speed;fs.value=S.fscale;
 $('mo-open-text').onclick=function(){$('mo-text-modal').classList.add('active');tx.focus()};
 $('mo-close-text').onclick=function(){$('mo-text-modal').classList.remove('active');S.text=tx.value;S.sig=sg.value.trim();sync()};
@@ -4040,12 +4038,6 @@ sg.oninput=function(){S.sig=sg.value.trim();sync()};
 sp.oninput=function(){S.speed=+sp.value;spVal.textContent=S.speed+'x';sync()};
 fs.oninput=function(){S.fscale=+fs.value;fsVal.textContent=Math.round(S.fscale*100)+'٪';sync()};
 function fa(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})}
-function updDur(){if(!durEl)return;var v=Math.round(D);durEl.value=Math.max(3,Math.min(30,v));durVal.textContent=fa(v)+' ث';durAuto.classList.toggle('on',!(S.dur>0))}
-function setDur(v){S.dur=Math.max(3,Math.min(30,v));sync()}
-durEl.oninput=function(){setDur(+durEl.value)};
-durM.onclick=function(){setDur(Math.round(D)-1)};
-durP.onclick=function(){setDur(Math.round(D)+1)};
-durAuto.onclick=function(){S.dur=0;sync()};
 
 function ui(){
  wm.classList.toggle('on',!!S.wm);
@@ -4089,12 +4081,32 @@ go.onclick=function(){
  if(!window.MediaRecorder||!cv.captureStream){toast('این دستگاه از ساخت ویدیو پشتیبانی نمی‌کند');return}
  var mt=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
  if(!mt){toast('فرمت ویدیو پشتیبانی نمی‌شود');return}
- var mr=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:D>14?4e6:6e6}),ch=[];
+ lay();
+ var fps=30,totalFrames=Math.max(1,Math.ceil(D*fps)),frameMs=1000/fps;
+ var stream=cv.captureStream(0),track=stream.getVideoTracks&&stream.getVideoTracks()[0];
+ var mr=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:D>14?4e6:6e6}),ch=[];
  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=function(){rec=0;go.disabled=false;bar.style.width=0;show(new Blob(ch,{type:mt.split(';')[0]}),/mp4/.test(mt))};
- rec=1;go.disabled=true;var s=performance.now();mr.start(250);
- (function loop(n){var t=(n-s)/1000;frame(Math.min(t,D));bar.style.width=Math.min(100,t/D*100)+'%';
-  if(t<D+.2)requestAnimationFrame(loop);else mr.stop()})(s);
+ rec=1;go.disabled=true;
+ frame(0);
+ if(track&&track.requestFrame)track.requestFrame();
+ mr.start(250);
+ var fIdx=0,t0=performance.now();
+ (function stepRec(){
+  if(!rec)return;
+  var t=fIdx/fps;
+  frame(Math.min(t,D));
+  if(track&&track.requestFrame)track.requestFrame();
+  bar.style.width=Math.min(100,(fIdx/totalFrames)*100)+'%';
+  fIdx++;
+  if(fIdx<=totalFrames){
+   var targetTime=t0+fIdx*frameMs;
+   var delay=Math.max(1,targetTime-performance.now());
+   setTimeout(stepRec,delay);
+  }else{
+   setTimeout(function(){if(mr.state!=='inactive')mr.stop()},180);
+  }
+ })();
 };
 ui();pick(S.i,1);requestAnimationFrame(tick);
 })();
