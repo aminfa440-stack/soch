@@ -387,6 +387,8 @@ body{font-weight:400;letter-spacing:0}
 #page-g .mo-settings-box{max-height:34vh;overflow-y:auto}
 #page-g .mo-speed-row span{white-space:nowrap}
 #page-g .mo-speed-row .mo-rng{min-width:0}
+#page-g .mo-duration-value{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#page-g .mo-duration-value small{font-size:.58em;font-weight:400;line-height:1;color:var(--muted)}
 #page-g .mo-mini{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:700;font-size:.9rem;display:grid;place-items:center}
 #page-g .mo-mini.auto{font-size:.64rem;font-weight:600;white-space:nowrap}
 #page-g .mo-mini.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -972,7 +974,7 @@ body{font-weight:400;letter-spacing:0}
           <button type="button" class="mo-mini" id="mo-dur-m" aria-label="کم کردن زمان">−</button>
           <input type="range" class="mo-rng" id="mo-dur" min="3" max="30" step="1" value="8">
           <button type="button" class="mo-mini" id="mo-dur-p" aria-label="زیاد کردن زمان">+</button>
-          <span id="mo-dur-val">۸ ث</span>
+          <span id="mo-dur-val" class="mo-duration-value">۸ <small>ثانیه</small></span>
           <button type="button" class="mo-mini auto" id="mo-dur-auto">خودکار</button>
         </div>
       </div>
@@ -1015,23 +1017,45 @@ body{font-weight:400;letter-spacing:0}
     }
   }
 
-  /* Update StatusBar Color & Icons Theme in WebView & Browser */
+  /* نوار وضعیت هماهنگ با تم + نوار ناوبری مشکی در اندروید */
   function updateStatusBarColor(colorHex) {
-    const isLight = (colorHex || '').toUpperCase() === '#FAF9F6';
+    colorHex = colorHex || (document.documentElement.getAttribute('data-theme') === 'dark' ? '#0A1128' : '#FAF9F6');
     const meta = document.getElementById('theme-color-meta');
     if (meta) meta.setAttribute('content', colorHex);
-    
-    // Calls native Android method if set up in Sketchware WebView Interface
+
+    // isLight فقط برای رنگ آیکون‌های نوار وضعیت بالای گوشی است.
+    // رنگ نوار ناوبری پایین و سفید بودن دکمه‌ها در کد Native اسکچوار تنظیم می‌شود.
+    let isLight = true;
     try {
-      if (window.Android) {
-        if (window.Android.setStatusBarTheme) {
-          window.Android.setStatusBarTheme(colorHex, isLight);
-        } else if (window.Android.setStatusBarColor) {
-          window.Android.setStatusBarColor(colorHex);
-        }
+      const probe = document.createElement('span');
+      probe.style.color = colorHex;
+      document.body.appendChild(probe);
+      const rgb = getComputedStyle(probe).color.match(/[\d.]+/g);
+      probe.remove();
+      if (rgb && rgb.length >= 3) {
+        const brightness = (+rgb[0] * 0.299) + (+rgb[1] * 0.587) + (+rgb[2] * 0.114);
+        isLight = brightness >= 160;
+      } else {
+        isLight = colorHex.toUpperCase() !== '#0A1128';
+      }
+    } catch (e) {
+      isLight = colorHex.toUpperCase() !== '#0A1128';
+    }
+
+    try {
+      if (window.Android && window.Android.setStatusBarTheme) {
+        window.Android.setStatusBarTheme(colorHex, isLight);
+      } else if (window.Android && window.Android.setStatusBarColor) {
+        window.Android.setStatusBarColor(colorHex);
       }
     } catch (e) {}
   }
+
+  // همگام‌سازی اولیه نوارهای اندروید با تم ذخیره‌شده‌ی برنامه
+  (function syncInitialAndroidBars() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    updateStatusBarColor(dark ? '#0A1128' : '#FAF9F6');
+  })();
 
   const ReservedStudioData = { storyFonts: [], backgrounds: [], stickers: [], about: { version: "12.0" } };
 
@@ -4035,7 +4059,7 @@ tx.oninput=function(){S.text=tx.value;sync()};
 sg.oninput=function(){S.sig=sg.value.trim();sync()};
 fs.oninput=function(){S.fscale=+fs.value;fsVal.textContent=Math.round(S.fscale*100)+'٪';sync()};
 function fa(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})}
-function updDur(){if(!durEl)return;var v=Math.round(D);durEl.value=Math.max(3,Math.min(30,v));durVal.textContent=fa(v)+' ث';durAuto.classList.toggle('on',!(S.dur>0))}
+function updDur(){if(!durEl)return;var v=Math.round(D);durEl.value=Math.max(3,Math.min(30,v));durVal.innerHTML=fa(v)+' <small>ثانیه</small>';durAuto.classList.toggle('on',!(S.dur>0))}
 function setDur(v){S.dur=Math.max(3,Math.min(30,v));sync()}
 durEl.oninput=function(){setDur(+durEl.value)};
 durM.onclick=function(){setDur(Math.round(D)-1)};
