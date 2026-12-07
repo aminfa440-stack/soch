@@ -21,11 +21,19 @@
   };
   try{
     var a=A();
-    if(a&&a.loadBackup&&(!localStorage.getItem(PK)||!localStorage.getItem(TK))){
+    if(a&&typeof a.loadBackup==='function'){
       var s=a.loadBackup();
-      if(s){var o=JSON.parse(s);
-        if(o.profile&&!localStorage.getItem(PK))localStorage.setItem(PK,o.profile);
-        if(o.theme&&!localStorage.getItem(TK))localStorage.setItem(TK,o.theme)}
+      if(s){
+        var o=JSON.parse(s);
+        // نسخه ذخیره‌شده در اندروید مرجع اصلی است؛ با تغییر دامنه سایت
+        // یا باقی‌ماندن localStorage قدیمی، حساب به نسخه خالی برنمی‌گردد.
+        if(o&&typeof o.profile==='string'&&o.profile.length){
+          localStorage.setItem(PK,o.profile);
+        }
+        if(o&&typeof o.theme==='string'&&o.theme.length){
+          localStorage.setItem(TK,o.theme);
+        }
+      }
     }
   }catch(e){}
 })();
@@ -1100,6 +1108,16 @@ body{font-weight:400;letter-spacing:0}
     Auth.load();
     Settings.init();
     EstorioBackup.save();
+  });
+
+  // پشتیبان‌گیری دوباره هنگام خروج/تعویض صفحه؛ ذخیره اصلی در Auth.write هم انجام می‌شود.
+  window.addEventListener('pagehide', () => {
+    try { EstorioBackup.save(); } catch (err) {}
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      try { EstorioBackup.save(); } catch (err) {}
+    }
   });
 
 </script>
