@@ -10,6 +10,26 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@700&family=Lalezar&family=Montserrat:wght@700;900&family=Pacifico&family=Poppins:wght@700;900&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+/* پشتیبان حساب کاربری در حافظهٔ گوشی (Android.saveBackup / loadBackup / clearBackup)؛ اگر داده‌های مرورگر پاک شد، از فایل برمی‌گردد */
+(function(){
+  var PK='persian_studio_profile_v4',TK='theme_v4';
+  function A(){try{return window.Android}catch(e){}}
+  window.EstorioBackup={
+    save:function(){try{var a=A();if(!a||!a.saveBackup)return;var p=localStorage.getItem(PK)||'',t=localStorage.getItem(TK)||'';if(!p&&!t)return;a.saveBackup(JSON.stringify({v:1,profile:p,theme:t}))}catch(e){}},
+    clear:function(){try{var a=A();if(a&&a.clearBackup)a.clearBackup()}catch(e){}}
+  };
+  try{
+    var a=A();
+    if(a&&a.loadBackup&&(!localStorage.getItem(PK)||!localStorage.getItem(TK))){
+      var s=a.loadBackup();
+      if(s){var o=JSON.parse(s);
+        if(o.profile&&!localStorage.getItem(PK))localStorage.setItem(PK,o.profile);
+        if(o.theme&&!localStorage.getItem(TK))localStorage.setItem(TK,o.theme)}
+    }
+  }catch(e){}
+})();
+</script>
 <script>(function(){var t=null;try{t=localStorage.getItem('theme_v4')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
 <style>
 :root{--bg:#FAF9F6;--surface:#fff;--surface-2:#E4EAF6;--glass:rgba(255,255,255,.74);--text:#0F1B3D;--muted:#66718F;--border:rgba(15,27,61,.09);
@@ -384,20 +404,6 @@ body{font-weight:400;letter-spacing:0}
 .hm-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 16px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}
 .hm-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 22%,var(--accent-soft),transparent 72%);pointer-events:none}
 .hm-hero>*{position:relative}
-.hm-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent-3);opacity:.55;animation:hmDrift 6s ease-in-out infinite}
-.hm-dot.d1{top:22%;right:13%}.hm-dot.d2{top:46%;left:10%;width:5px;height:5px;background:var(--gold);animation-delay:-2s}.hm-dot.d3{top:70%;right:19%;background:var(--accent-2);animation-delay:-4s}
-.hm-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:600}
-.hm-live{width:7px;height:7px;border-radius:50%;background:var(--accent-3);animation:hmPulse 1.8s ease-out infinite}
-.hm-orb{position:relative;width:96px;height:96px;margin:24px 0 20px;display:grid;place-items:center}
-.hm-glow{position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent-3) 48%,transparent),transparent 68%);animation:hmGlow 3.6s ease-in-out infinite}
-.hm-ring{position:absolute;inset:-8px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--accent-2) 60%,transparent);animation:spin 14s linear infinite}
-.hm-ring::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--accent-3)}
-.hm-ring.r2{inset:-24px;border:1px solid color-mix(in srgb,var(--accent-2) 24%,transparent);animation-duration:22s;animation-direction:reverse}
-.hm-ring.r2::before{background:var(--gold);width:6px;height:6px;margin-left:-3px;top:-3px}
-.hm-core{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 210deg,var(--accent-2),var(--accent-3),var(--accent),var(--accent-2));animation:hmFloat 4.2s ease-in-out infinite alternate,hmHue 9s ease-in-out infinite}
-.hm-core::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.5),transparent 46%),var(--grad)}
-.hm-core svg{position:relative;width:30px;height:30px;animation:hmTwinkle 2.8s ease-in-out infinite}
-.hm-h{font-size:1.28rem;font-weight:700;line-height:1.7}
 .hm-ask{position:relative;overflow:hidden;width:100%;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 8px 8px;border-radius:16px;background:var(--bg);border:1px solid var(--border);font-size:13px;color:var(--text)}
 .hm-ask::after,.hm-feat::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--accent-3) 24%,transparent),transparent);animation:hmShine 3.8s ease-in-out infinite;pointer-events:none}
 .hm-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-align:right}
@@ -424,12 +430,6 @@ body{font-weight:400;letter-spacing:0}
 .hm-foot{align-self:center;font-size:11.5px;color:var(--muted);padding:4px 10px}
 .hm-intro>*{animation:hmRise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 @keyframes hmRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes hmPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-3) 55%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
-@keyframes hmGlow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.1)}}
-@keyframes hmFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-7px) scale(1.04)}}
-@keyframes hmHue{0%,100%{filter:hue-rotate(0)}50%{filter:hue-rotate(22deg)}}
-@keyframes hmTwinkle{0%,100%{opacity:.8;transform:scale(1) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
-@keyframes hmDrift{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-12px);opacity:.8}}
 @keyframes hmShine{0%{transform:translateX(-120%) skewX(-16deg);opacity:0}15%,85%{opacity:1}100%{transform:translateX(420%) skewX(-16deg);opacity:0}}
 @keyframes hmBlink{50%{opacity:0}}
 @keyframes hmMarq{to{transform:translateX(50%)}}
@@ -488,6 +488,13 @@ body{font-weight:400;letter-spacing:0}
 .hc-en small{font-size:11.5px;color:var(--muted)}
 @keyframes hcBob{50%{transform:translateY(-2px) rotate(-6deg)}}
 </style>
+<style id="v6-css">
+/* ===== v6: ویدیوی صفحهٔ اصلی داخل کادر گوشه‌گرد ===== */
+.hm-hero{padding:12px;gap:10px}
+.hm-hero .hm-ask{margin-top:0}
+.hm-vid{position:relative;width:100%;height:0;padding-top:var(--hm-ratio,56.25%);border-radius:12px;overflow:hidden;background:var(--surface-2);transform:translateZ(0)}
+.hm-vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:transparent}
+</style>
 </head>
 <body>
 <div id="app" data-page="home">
@@ -503,10 +510,7 @@ body{font-weight:400;letter-spacing:0}
 <section id="page-home" class="view-panel active">
 <div class="hm hm-intro">
  <section class="hm-hero" style="--i:1">
-  <i class="hm-dot d1"></i><i class="hm-dot d2"></i><i class="hm-dot d3"></i>
-  <div class="hm-badge"><i class="hm-live"></i>دستیار هوشمند فعال</div>
-  <div class="hm-orb" aria-hidden="true"><i class="hm-glow"></i><i class="hm-ring r2"></i><i class="hm-ring"></i><span class="hm-core"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4z"/><path d="M19 15l.8 2.4L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.6z" opacity=".85"/></svg></span></div>
-  <h1 class="hm-h">با استوریو اِی آی محتوای بهتری بساز</h1>
+  <div class="hm-vid" id="hmVid" role="img" aria-label="ویدیو معرفی استوریو"></div>
   <div class="hm-ask" role="note" aria-label="به زودی در همین صفحه قرار می‌گیرد"><span class="hm-type"><span id="hmType"></span><i class="hm-caret"></i></span></div>
  </section>
  <div class="hm-sec" style="--i:3"><b>ابزارهای استوری</b><span>همه در یک جا</span></div>
@@ -994,7 +998,7 @@ body{font-weight:400;letter-spacing:0}
     name: 'کاربر استوریو', email: '', avatar: '', draft: '',
     initials(n) { const c = Array.from(String(n || '').replace(/\s+/g, '')); return c.slice(0, 2).join('') || '؟'; },
     read() { try { return JSON.parse(localStorage.getItem(this.KEY) || 'null') || {}; } catch (err) { return {}; } },
-    write(o) { try { localStorage.setItem(this.KEY, JSON.stringify(o)); } catch (err) {} },
+    write(o) { try { localStorage.setItem(this.KEY, JSON.stringify(o)); } catch (err) {} EstorioBackup.save(); },
     /* نمایش آواتار: اگر عکس انتخاب شده باشد عکس، وگرنه دو حرف اول نام */
     setAv(box, src, ini) {
       if (!box) return;
@@ -1060,18 +1064,18 @@ body{font-weight:400;letter-spacing:0}
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       if (isDark) {
         document.documentElement.removeAttribute('data-theme');
-        try { localStorage.setItem('theme_v4', 'light'); } catch(err) {}
+        try { localStorage.setItem('theme_v4', 'light'); } catch(err) {} EstorioBackup.save();
         updateStatusBarColor('#FAF9F6');
         Toast.show('حالت روز فعال شد');
       } else {
         document.documentElement.setAttribute('data-theme', 'dark');
-        try { localStorage.setItem('theme_v4', 'dark'); } catch(err) {}
+        try { localStorage.setItem('theme_v4', 'dark'); } catch(err) {} EstorioBackup.save();
         updateStatusBarColor('#0A1128');
         Toast.show('حالت شب فعال شد');
       }
     },
     clear() {
-      try { localStorage.removeItem('persian_studio_profile_v4'); localStorage.removeItem('theme_v4'); } catch(err) {}
+      try { localStorage.removeItem('persian_studio_profile_v4'); localStorage.removeItem('theme_v4'); } catch(err) {} EstorioBackup.clear();
       Toast.show('حافظه محلی پاکسازی شد');
       setTimeout(() => location.reload(), 800);
     },
@@ -1095,6 +1099,7 @@ body{font-weight:400;letter-spacing:0}
   window.addEventListener('DOMContentLoaded', () => {
     Auth.load();
     Settings.init();
+    EstorioBackup.save();
   });
 
 </script>
@@ -2992,5 +2997,37 @@ ui();pick(S.i,1);requestAnimationFrame(tick);
 })();
 </script>
 
+<script>
+(function(){
+  var box=document.getElementById('hmVid'),app=document.getElementById('app');
+  if(!box||!app)return;
+  var ID='39603121134';
+  var SRC='https://www.aparat.com/embed/nsgfiju?data[rnddiv]='+ID+'&data[responsive]=yes&muted=true&autoplay=true&loop=true';
+  /* همان کد جاسازی آپارات، داخل یک قاب جدا تا هیچ تداخلی با صفحه نداشته باشد */
+  var DOC='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}body>div{width:100%;height:100%}</style></head><body><div id="'+ID+'"><script type="text/JavaScript" src="'+SRC+'"><\/script></div></body></html>';
+  var fr=null,t=null,ready=false;
+  function can(){return ready&&app.dataset.page==='home'&&!document.hidden&&navigator.onLine!==false}
+  function mount(){
+    if(fr||!can())return;
+    fr=document.createElement('iframe');
+    fr.setAttribute('title','ویدیو');
+    fr.setAttribute('scrolling','no');
+    fr.setAttribute('allow','autoplay; fullscreen; encrypted-media');
+    fr.setAttribute('allowfullscreen','');
+    fr.srcdoc=DOC;
+    box.appendChild(fr);
+  }
+  function unmount(){if(fr){try{fr.src='about:blank'}catch(e){}fr.remove();fr=null}}
+  function later(ms){clearTimeout(t);t=setTimeout(mount,ms)}
+  function away(){clearTimeout(t);unmount()}
+  new MutationObserver(function(){if(app.dataset.page==='home')later(400);else away()}).observe(app,{attributes:true,attributeFilter:['data-page']});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)away();else later(400)});
+  addEventListener('online',function(){later(400)});
+  addEventListener('offline',away);
+  /* شروع: بعد از بارگذاری کامل و پایان انیمیشن ورود، تا اپ لگ نزند */
+  function start(){setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){ready=true;mount()},{timeout:2500})},1700)}
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+})();
+</script>
 </body>
 </html>
