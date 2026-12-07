@@ -10,34 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@700&family=Lalezar&family=Montserrat:wght@700;900&family=Pacifico&family=Poppins:wght@700;900&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>
-/* پشتیبان حساب کاربری در حافظهٔ گوشی (Android.saveBackup / loadBackup / clearBackup)؛ اگر داده‌های مرورگر پاک شد، از فایل برمی‌گردد */
-(function(){
-  var PK='persian_studio_profile_v4',TK='theme_v4';
-  function A(){try{return window.Android}catch(e){}}
-  window.EstorioBackup={
-    save:function(){try{var a=A();if(!a||!a.saveBackup)return;var p=localStorage.getItem(PK)||'',t=localStorage.getItem(TK)||'';if(!p&&!t)return;a.saveBackup(JSON.stringify({v:1,profile:p,theme:t}))}catch(e){}},
-    clear:function(){try{var a=A();if(a&&a.clearBackup)a.clearBackup()}catch(e){}}
-  };
-  try{
-    var a=A();
-    if(a&&typeof a.loadBackup==='function'){
-      var s=a.loadBackup();
-      if(s){
-        var o=JSON.parse(s);
-        // نسخه ذخیره‌شده در اندروید مرجع اصلی است؛ با تغییر دامنه سایت
-        // یا باقی‌ماندن localStorage قدیمی، حساب به نسخه خالی برنمی‌گردد.
-        if(o&&typeof o.profile==='string'&&o.profile.length){
-          localStorage.setItem(PK,o.profile);
-        }
-        if(o&&typeof o.theme==='string'&&o.theme.length){
-          localStorage.setItem(TK,o.theme);
-        }
-      }
-    }
-  }catch(e){}
-})();
-</script>
 <script>(function(){var t=null;try{t=localStorage.getItem('theme_v4')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
 <style>
 :root{--bg:#FAF9F6;--surface:#fff;--surface-2:#E4EAF6;--glass:rgba(255,255,255,.74);--text:#0F1B3D;--muted:#66718F;--border:rgba(15,27,61,.09);
@@ -1006,7 +978,7 @@ body{font-weight:400;letter-spacing:0}
     name: 'کاربر استوریو', email: '', avatar: '', draft: '',
     initials(n) { const c = Array.from(String(n || '').replace(/\s+/g, '')); return c.slice(0, 2).join('') || '؟'; },
     read() { try { return JSON.parse(localStorage.getItem(this.KEY) || 'null') || {}; } catch (err) { return {}; } },
-    write(o) { try { localStorage.setItem(this.KEY, JSON.stringify(o)); } catch (err) {} EstorioBackup.save(); },
+    write(o) { try { localStorage.setItem(this.KEY, JSON.stringify(o)); } catch (err) {} },
     /* نمایش آواتار: اگر عکس انتخاب شده باشد عکس، وگرنه دو حرف اول نام */
     setAv(box, src, ini) {
       if (!box) return;
@@ -1072,18 +1044,18 @@ body{font-weight:400;letter-spacing:0}
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       if (isDark) {
         document.documentElement.removeAttribute('data-theme');
-        try { localStorage.setItem('theme_v4', 'light'); } catch(err) {} EstorioBackup.save();
+        try { localStorage.setItem('theme_v4', 'light'); } catch(err) {}
         updateStatusBarColor('#FAF9F6');
         Toast.show('حالت روز فعال شد');
       } else {
         document.documentElement.setAttribute('data-theme', 'dark');
-        try { localStorage.setItem('theme_v4', 'dark'); } catch(err) {} EstorioBackup.save();
+        try { localStorage.setItem('theme_v4', 'dark'); } catch(err) {}
         updateStatusBarColor('#0A1128');
         Toast.show('حالت شب فعال شد');
       }
     },
     clear() {
-      try { localStorage.removeItem('persian_studio_profile_v4'); localStorage.removeItem('theme_v4'); } catch(err) {} EstorioBackup.clear();
+      try { localStorage.removeItem('persian_studio_profile_v4'); localStorage.removeItem('theme_v4'); } catch(err) {}
       Toast.show('حافظه محلی پاکسازی شد');
       setTimeout(() => location.reload(), 800);
     },
@@ -1107,17 +1079,6 @@ body{font-weight:400;letter-spacing:0}
   window.addEventListener('DOMContentLoaded', () => {
     Auth.load();
     Settings.init();
-    EstorioBackup.save();
-  });
-
-  // پشتیبان‌گیری دوباره هنگام خروج/تعویض صفحه؛ ذخیره اصلی در Auth.write هم انجام می‌شود.
-  window.addEventListener('pagehide', () => {
-    try { EstorioBackup.save(); } catch (err) {}
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
-      try { EstorioBackup.save(); } catch (err) {}
-    }
   });
 
 </script>
