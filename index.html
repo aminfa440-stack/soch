@@ -1158,69 +1158,99 @@ body{font-weight:400;letter-spacing:0}
       wrap.setAttribute('aria-modal', 'true');
       wrap.setAttribute('aria-label', 'خطای اتصال اینترنت');
 
-      wrap.innerHTML = [
-        '<style>',
-        '#'+NET_ID+', #'+NET_ID+' *{box-sizing:border-box;font-family:"Vazirmatn",system-ui,-apple-system,sans-serif!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}',
-        '#'+NET_ID+'{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 82% 14%,rgba(147,197,253,.42),transparent 48%),linear-gradient(180deg,#F5F9FF 0%,#E8F1FF 100%);color:#0F172A;overflow:hidden}',
-        '[data-theme="dark"] #'+NET_ID+'{background:radial-gradient(circle at 82% 14%,rgba(59,130,246,.22),transparent 48%),linear-gradient(180deg,#081026 0%,#0E1938 100%);color:#F1F5F9}',
-        '#'+NET_ID+'.show{display:flex;animation:netFade .25s ease-out both}',
-        '@keyframes netFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
-        '#'+NET_ID+' .net-box{width:100%;max-width:390px;background:rgba(255,255,255,.92);border:1px solid rgba(37,99,235,.14);border-radius:26px;padding:34px 24px 28px;text-align:center;box-shadow:0 24px 60px -24px rgba(15,40,110,.26)}',
-        '[data-theme="dark"] #'+NET_ID+' .net-box{background:rgba(16,26,56,.92);border-color:rgba(124,156,232,.18);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}',
-        '#'+NET_ID+' .net-3d-wrap{position:relative;width:132px;height:112px;margin:0 auto 22px;display:grid;place-items:center;animation:netFloat 3.4s ease-in-out infinite}',
-        '@keyframes netFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}',
-        '#'+NET_ID+' .net-3d-shadow{position:absolute;bottom:4px;width:78px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(29,78,216,.34) 0%,rgba(29,78,216,0) 72%);transform:scale(.95);animation:netShad 3.4s ease-in-out infinite}',
-        '@keyframes netShad{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(.82);opacity:.5}}',
-        '#'+NET_ID+' .net-3d-svg{position:relative;z-index:2;width:124px;height:104px;overflow:visible;filter:drop-shadow(0 12px 18px rgba(29,78,216,.26))}',
-        '#'+NET_ID+' .net-title{font-size:1.35rem;font-weight:800;line-height:1.5;color:#1D4ED8;margin:0 0 10px}',
-        '[data-theme="dark"] #'+NET_ID+' .net-title{color:#60A5FA}',
-        '#'+NET_ID+' .net-sub{font-size:.96rem;font-weight:500;line-height:1.85;color:#475569;margin:0}',
-        '[data-theme="dark"] #'+NET_ID+' .net-sub{color:#CBD5E1}',
-        '</style>',
-        '<div class="net-box">',
-          '<div class="net-3d-wrap" aria-hidden="true">',
-            '<svg class="net-3d-svg" viewBox="0 0 140 116" fill="none" xmlns="http://www.w3.org/2000/svg">',
-              '<defs>',
-                '<linearGradient id="netArcMain" x1="16" y1="22" x2="108" y2="88" gradientUnits="userSpaceOnUse">',
-                  '<stop offset="0%" stop-color="#60A5FA"/>',
-                  '<stop offset="55%" stop-color="#2563EB"/>',
-                  '<stop offset="100%" stop-color="#1E40AF"/>',
-                '</linearGradient>',
-                '<linearGradient id="netArcGlow" x1="20" y1="24" x2="104" y2="82" gradientUnits="userSpaceOnUse">',
-                  '<stop offset="0%" stop-color="#BFDBFE" stop-opacity=".9"/>',
-                  '<stop offset="100%" stop-color="#3B82F6" stop-opacity=".1"/>',
-                '</linearGradient>',
-                '<linearGradient id="netCrossGrad" x1="88" y1="20" x2="126" y2="58" gradientUnits="userSpaceOnUse">',
-                  '<stop offset="0%" stop-color="#38BDF8"/>',
-                  '<stop offset="50%" stop-color="#2563EB"/>',
-                  '<stop offset="100%" stop-color="#1D4ED8"/>',
-                '</linearGradient>',
-                '<radialGradient id="netDotGrad" cx="35%" cy="30%" r="70%">',
-                  '<stop offset="0%" stop-color="#93C5FD"/>',
-                  '<stop offset="45%" stop-color="#2563EB"/>',
-                  '<stop offset="100%" stop-color="#172554"/>',
-                '</radialGradient>',
-              '</defs>',
-              '<path d="M22 44C46 22 86 22 110 44" stroke="url(#netArcGlow)" stroke-width="15" stroke-linecap="round"/>',
-              '<path d="M22 42C46 20 86 20 110 42" stroke="url(#netArcMain)" stroke-width="11" stroke-linecap="round"/>',
-              '<path d="M35 60C52 44 80 44 97 60" stroke="url(#netArcGlow)" stroke-width="14" stroke-linecap="round"/>',
-              '<path d="M35 58C52 42 80 42 97 58" stroke="url(#netArcMain)" stroke-width="10.5" stroke-linecap="round"/>',
-              '<path d="M48 76C59 66 73 66 84 76" stroke="url(#netArcGlow)" stroke-width="13" stroke-linecap="round"/>',
-              '<path d="M48 74C59 64 73 64 84 74" stroke="url(#netArcMain)" stroke-width="10" stroke-linecap="round"/>',
-              '<circle cx="66" cy="92" r="10.5" fill="url(#netDotGrad)"/>',
-              '<circle cx="63" cy="89" r="3.2" fill="#FFFFFF" fill-opacity=".85"/>',
-              '<g transform="translate(86, 16)">',
-                '<path d="M8 8L30 30M30 8L8 30" stroke="#1E3A8A" stroke-opacity=".28" stroke-width="11" stroke-linecap="round"/>',
-                '<path d="M8 6L30 28M30 6L8 28" stroke="url(#netCrossGrad)" stroke-width="9.5" stroke-linecap="round"/>',
-                '<path d="M9.5 5.2L15.5 11.2M24.5 5.2L30.5 11.2" stroke="#EFF6FF" stroke-width="2.2" stroke-linecap="round"/>',
-              '</g>',
-            '</svg>',
-            '<div class="net-3d-shadow"></div>',
-          '</div>',
-          '<h2 class="net-title">اینترنت شما قطع شده!</h2>',
-          '<p class="net-sub">لطفاً از برنامه خارج شوید و دوباره وارد شوید!</p>',
-        '</div>'
-      ].join('');
+      wrap.innerHTML = `
+        <style>
+          #${NET_ID}, #${NET_ID} *{box-sizing:border-box;font-family:"Vazirmatn","Vazir",system-ui,-apple-system,sans-serif!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+          #${NET_ID}{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;background:#fff;color:#fff;overflow:hidden}
+          [data-theme="dark"] #${NET_ID}{background:#0A1128}
+          #${NET_ID}.show{display:flex;animation:netFade .3s ease-out both}
+          @keyframes netFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+          #${NET_ID} .net-top{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(32px,env(safe-area-inset-top)) 28px 28px;border-radius:0 0 44px 44px;overflow:hidden;background:radial-gradient(120% 60% at 85% 0%,rgba(147,197,253,.55) 0%,transparent 60%),linear-gradient(160deg,#3B82F6 0%,#1D4ED8 55%,#1E3A8A 100%)}
+          [data-theme="dark"] #${NET_ID} .net-top{background:radial-gradient(120% 60% at 85% 0%,rgba(96,165,250,.35) 0%,transparent 60%),linear-gradient(160deg,#1E40AF 0%,#172554 58%,#0B1534 100%)}
+          #${NET_ID} .net-top::before,#${NET_ID} .net-top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+          #${NET_ID} .net-top::before{width:260px;height:260px;top:-90px;left:-80px}
+          #${NET_ID} .net-top::after{width:180px;height:180px;bottom:-60px;right:-50px}
+
+          #${NET_ID} .net-icon{position:relative;z-index:2;width:190px;height:172px;margin-bottom:26px;animation:netFloat 3.4s ease-in-out infinite}
+          #${NET_ID} .net-icon svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(8,20,70,.35))}
+          @keyframes netFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+          #${NET_ID} .net-ground{position:absolute;left:50%;bottom:-6px;width:96px;height:14px;margin-left:-48px;border-radius:50%;background:radial-gradient(ellipse,rgba(8,20,70,.45) 0%,transparent 72%);animation:netShad 3.4s ease-in-out infinite}
+          @keyframes netShad{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.78);opacity:.5}}
+
+          #${NET_ID} .net-title{position:relative;z-index:2;margin:0 0 10px;font-size:1.7rem;font-weight:800;line-height:1.5;color:#fff}
+          #${NET_ID} .net-sub{position:relative;z-index:2;margin:0;max-width:320px;text-wrap:balance;font-size:1rem;font-weight:500;line-height:1.9;color:rgba(255,255,255,.84)}
+
+          #${NET_ID} .net-bottom{height:104px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:9px}
+          #${NET_ID} .net-bottom i{width:9px;height:9px;border-radius:50%;background:#2563EB;animation:netDot 1.2s ease-in-out infinite}
+          [data-theme="dark"] #${NET_ID} .net-bottom i{background:#60A5FA}
+          #${NET_ID} .net-bottom i:nth-child(2){animation-delay:.18s}
+          #${NET_ID} .net-bottom i:nth-child(3){animation-delay:.36s}
+          @keyframes netDot{0%,80%,100%{transform:scale(.6);opacity:.35}40%{transform:scale(1.15);opacity:1}}
+        </style>
+
+        <div class="net-top">
+          <div class="net-icon" aria-hidden="true">
+            <svg viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="nwArc" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#BFDBFE"/>
+                </linearGradient>
+                <radialGradient id="nwDot" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="55%" stop-color="#BFDBFE"/>
+                  <stop offset="100%" stop-color="#60A5FA"/>
+                </radialGradient>
+                <radialGradient id="nwBadge" cx="35%" cy="28%" r="80%">
+                  <stop offset="0%" stop-color="#FCA5A5"/>
+                  <stop offset="50%" stop-color="#EF4444"/>
+                  <stop offset="100%" stop-color="#991B1B"/>
+                </radialGradient>
+              </defs>
+
+              <!-- عمق (سایه‌ی ضخامت) -->
+              <g stroke="#1E3A8A" stroke-opacity=".5" stroke-width="14" stroke-linecap="round" transform="translate(0 7)">
+                <path d="M20.6 58.6A84 84 0 0 1 139.4 58.6"/>
+                <path d="M39 77A58 58 0 0 1 121 77"/>
+                <path d="M57.4 95.4A32 32 0 0 1 102.6 95.4"/>
+              </g>
+              <circle cx="80" cy="125" r="11" fill="#1E3A8A" fill-opacity=".5"/>
+
+              <!-- بدنه‌ی اصلی وای‌فای -->
+              <g stroke="url(#nwArc)" stroke-width="14" stroke-linecap="round">
+                <path d="M20.6 58.6A84 84 0 0 1 139.4 58.6"/>
+                <path d="M39 77A58 58 0 0 1 121 77"/>
+                <path d="M57.4 95.4A32 32 0 0 1 102.6 95.4"/>
+              </g>
+              <!-- براق‌شدگی -->
+              <g stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round" transform="translate(0 -3)">
+                <path d="M30 56A80 80 0 0 1 80 38"/>
+                <path d="M47 75A55 55 0 0 1 80 62"/>
+              </g>
+              <circle cx="80" cy="118" r="11" fill="url(#nwDot)"/>
+              <ellipse cx="76.5" cy="113.5" rx="3.6" ry="2.6" fill="#fff" fill-opacity=".9"/>
+
+              <!-- نشان قطع اتصال -->
+              <circle cx="122" cy="116" r="21" fill="#7F1D1D" fill-opacity=".55"/>
+              <circle cx="122" cy="110" r="21" fill="url(#nwBadge)"/>
+              <ellipse cx="114" cy="99" rx="9" ry="5" fill="#fff" fill-opacity=".38" transform="rotate(-28 114 99)"/>
+              <g stroke="#7F1D1D" stroke-opacity=".45" stroke-width="6.5" stroke-linecap="round" transform="translate(0 2)">
+                <path d="M114 102L130 118M130 102L114 118"/>
+              </g>
+              <g stroke="#fff" stroke-width="6" stroke-linecap="round">
+                <path d="M114 102L130 118M130 102L114 118"/>
+              </g>
+            </svg>
+            <div class="net-ground"></div>
+          </div>
+
+          <h2 class="net-title">اینترنت قطع شده!</h2>
+          <p class="net-sub">لطفاً از برنامه خارج شوید و دوباره وارد شوید!</p>
+        </div>
+
+        <div class="net-bottom" aria-hidden="true"><i></i><i></i><i></i></div>
+      `;
 
       document.body.appendChild(wrap);
       return wrap;
