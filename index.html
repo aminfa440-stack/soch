@@ -349,7 +349,7 @@ body{font-weight:400;letter-spacing:0}
 #page-g .mo-video-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 #page-g .mo-video-card video{width:100%;max-height:360px;border-radius:12px;background:#000;display:block}
 /* ===== لایو موزیک (Radio Navahang) ===== */
-.live-music-btn{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);width:44px;height:44px;padding:0;border:0;background:none;z-index:48;display:block;touch-action:none;transition:opacity .2s ease}
+.live-music-btn{position:absolute;left:26px;top:calc(env(safe-area-inset-top,0px) + 172px);width:44px;height:44px;padding:0;border:0;background:none;z-index:48;display:block;touch-action:none;transition:opacity .2s ease}
 .lm-main{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;overflow:hidden;isolation:isolate;display:grid;place-items:center;color:#FDE68A;background:#0B1A4A;cursor:grab;touch-action:none;box-shadow:0 8px 18px -8px rgba(5,12,40,.6);transition:transform .2s ease}
 .lm-main::before{content:"";position:absolute;inset:-30%;z-index:-2;border-radius:50%;background:radial-gradient(42% 42% at 22% 24%,rgba(255,208,70,.95),transparent 72%),radial-gradient(46% 46% at 82% 80%,rgba(250,190,40,.9),transparent 72%),linear-gradient(118deg,transparent 38%,rgba(255,205,60,.5) 47%,rgba(255,225,120,.28) 52%,transparent 60%),radial-gradient(44% 44% at 74% 20%,rgba(60,100,225,.8),transparent 72%),radial-gradient(46% 46% at 18% 84%,rgba(14,32,96,.95),transparent 72%),linear-gradient(145deg,#081240,#17348A 55%,#070E2E)}
 .lm-main::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;opacity:.34;mix-blend-mode:overlay;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCc+PGZpbHRlciBpZD0nbicgeD0nMCcgeT0nMCcgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJSc+PGZlVHVyYnVsZW5jZSB0eXBlPSdmcmFjdGFsTm9pc2UnIGJhc2VGcmVxdWVuY3k9Jy45JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScuMzMgLjMzIC4zMyAwIDAgLjMzIC4zMyAuMzMgMCAwIC4zMyAuMzMgLjMzIDAgMCAwIDAgMCAwIDEnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nNjQnIGhlaWdodD0nNjQnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==") 0 0/64px 64px}
@@ -364,8 +364,7 @@ body{font-weight:400;letter-spacing:0}
 .lm-bar button{width:32px;height:32px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#FDE68A;background:rgba(255,255,255,.1)}
 .lm-bar button.on{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#0B1A4A}
 .lm-bar svg{width:16px;height:16px;fill:currentColor}
-#app[data-page="home"] .live-music-btn{top:calc(env(safe-area-inset-top,0px) + 60px)}
-#app[data-page="f"] .live-music-btn,#app[data-page="g"] .live-music-btn{top:calc(env(safe-area-inset-top,0px) + 62px)}
+#app[data-page="home"] .live-music-btn,#app[data-page="f"] .live-music-btn,#app[data-page="g"] .live-music-btn{top:calc(env(safe-area-inset-top,0px) + 172px);left:26px}
 #app[data-page="settings"] .live-music-btn,.kb .live-music-btn{display:none!important}
 .live-music-btn.hidden{display:none!important}
 @keyframes lmRingSpin{to{transform:rotate(360deg)}}
@@ -374,7 +373,7 @@ body{font-weight:400;letter-spacing:0}
 <style id="home-css">
 /* ===== HOME v2 : صفحه اول جدید ===== */
 #app[data-page="home"] #tabs{display:block}
-#app[data-page="home"] .live-music-btn{top:calc(env(safe-area-inset-top,0px) + 78px)}
+#app[data-page="home"] .live-music-btn{top:calc(env(safe-area-inset-top,0px) + 172px);left:26px}
 .hm{display:flex;flex-direction:column;gap:14px;direction:rtl}
 .hm button{text-align:start}
 .hm button:focus-visible{outline:2px solid var(--accent-3);outline-offset:2px}
@@ -1146,8 +1145,96 @@ body{font-weight:400;letter-spacing:0}
     if(e.target.closest('#hap-row')){st.hap=st.hap?0:1;save();apply()}
     if(st.hap&&navigator.vibrate&&e.target.closest('button,.setting-row'))navigator.vibrate(6);
   });
-  addEventListener('offline',function(){Toast.show('اتصال اینترنت قطع شد')});
-  addEventListener('online',function(){Toast.show('اینترنت وصل شد')});
+  (function(){
+    var NET_ID = 'estorio-offline-screen';
+    function ensureOfflineView(){
+      var existing = document.getElementById(NET_ID);
+      if(existing) return existing;
+
+      var wrap = document.createElement('div');
+      wrap.id = NET_ID;
+      wrap.setAttribute('dir', 'rtl');
+      wrap.setAttribute('role', 'dialog');
+      wrap.setAttribute('aria-modal', 'true');
+      wrap.setAttribute('aria-label', 'خطای اتصال اینترنت');
+
+      wrap.innerHTML = [
+        '<style>',
+        '#'+NET_ID+', #'+NET_ID+' *{box-sizing:border-box;font-family:"Vazirmatn",system-ui,-apple-system,sans-serif!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}',
+        '#'+NET_ID+'{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 82% 14%,rgba(147,197,253,.42),transparent 48%),linear-gradient(180deg,#F5F9FF 0%,#E8F1FF 100%);color:#0F172A;overflow:hidden}',
+        '[data-theme="dark"] #'+NET_ID+'{background:radial-gradient(circle at 82% 14%,rgba(59,130,246,.22),transparent 48%),linear-gradient(180deg,#081026 0%,#0E1938 100%);color:#F1F5F9}',
+        '#'+NET_ID+'.show{display:flex;animation:netFade .25s ease-out both}',
+        '@keyframes netFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
+        '#'+NET_ID+' .net-box{width:100%;max-width:390px;background:rgba(255,255,255,.92);border:1px solid rgba(37,99,235,.14);border-radius:26px;padding:34px 24px 28px;text-align:center;box-shadow:0 24px 60px -24px rgba(15,40,110,.26)}',
+        '[data-theme="dark"] #'+NET_ID+' .net-box{background:rgba(16,26,56,.92);border-color:rgba(124,156,232,.18);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}',
+        '#'+NET_ID+' .net-3d-wrap{position:relative;width:132px;height:112px;margin:0 auto 22px;display:grid;place-items:center;animation:netFloat 3.4s ease-in-out infinite}',
+        '@keyframes netFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}',
+        '#'+NET_ID+' .net-3d-shadow{position:absolute;bottom:4px;width:78px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(29,78,216,.34) 0%,rgba(29,78,216,0) 72%);transform:scale(.95);animation:netShad 3.4s ease-in-out infinite}',
+        '@keyframes netShad{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(.82);opacity:.5}}',
+        '#'+NET_ID+' .net-3d-svg{position:relative;z-index:2;width:124px;height:104px;overflow:visible;filter:drop-shadow(0 12px 18px rgba(29,78,216,.26))}',
+        '#'+NET_ID+' .net-title{font-size:1.35rem;font-weight:800;line-height:1.5;color:#1D4ED8;margin:0 0 10px}',
+        '[data-theme="dark"] #'+NET_ID+' .net-title{color:#60A5FA}',
+        '#'+NET_ID+' .net-sub{font-size:.96rem;font-weight:500;line-height:1.85;color:#475569;margin:0}',
+        '[data-theme="dark"] #'+NET_ID+' .net-sub{color:#CBD5E1}',
+        '</style>',
+        '<div class="net-box">',
+          '<div class="net-3d-wrap" aria-hidden="true">',
+            '<svg class="net-3d-svg" viewBox="0 0 140 116" fill="none" xmlns="http://www.w3.org/2000/svg">',
+              '<defs>',
+                '<linearGradient id="netArcMain" x1="16" y1="22" x2="108" y2="88" gradientUnits="userSpaceOnUse">',
+                  '<stop offset="0%" stop-color="#60A5FA"/>',
+                  '<stop offset="55%" stop-color="#2563EB"/>',
+                  '<stop offset="100%" stop-color="#1E40AF"/>',
+                '</linearGradient>',
+                '<linearGradient id="netArcGlow" x1="20" y1="24" x2="104" y2="82" gradientUnits="userSpaceOnUse">',
+                  '<stop offset="0%" stop-color="#BFDBFE" stop-opacity=".9"/>',
+                  '<stop offset="100%" stop-color="#3B82F6" stop-opacity=".1"/>',
+                '</linearGradient>',
+                '<linearGradient id="netCrossGrad" x1="88" y1="20" x2="126" y2="58" gradientUnits="userSpaceOnUse">',
+                  '<stop offset="0%" stop-color="#38BDF8"/>',
+                  '<stop offset="50%" stop-color="#2563EB"/>',
+                  '<stop offset="100%" stop-color="#1D4ED8"/>',
+                '</linearGradient>',
+                '<radialGradient id="netDotGrad" cx="35%" cy="30%" r="70%">',
+                  '<stop offset="0%" stop-color="#93C5FD"/>',
+                  '<stop offset="45%" stop-color="#2563EB"/>',
+                  '<stop offset="100%" stop-color="#172554"/>',
+                '</radialGradient>',
+              '</defs>',
+              '<path d="M22 44C46 22 86 22 110 44" stroke="url(#netArcGlow)" stroke-width="15" stroke-linecap="round"/>',
+              '<path d="M22 42C46 20 86 20 110 42" stroke="url(#netArcMain)" stroke-width="11" stroke-linecap="round"/>',
+              '<path d="M35 60C52 44 80 44 97 60" stroke="url(#netArcGlow)" stroke-width="14" stroke-linecap="round"/>',
+              '<path d="M35 58C52 42 80 42 97 58" stroke="url(#netArcMain)" stroke-width="10.5" stroke-linecap="round"/>',
+              '<path d="M48 76C59 66 73 66 84 76" stroke="url(#netArcGlow)" stroke-width="13" stroke-linecap="round"/>',
+              '<path d="M48 74C59 64 73 64 84 74" stroke="url(#netArcMain)" stroke-width="10" stroke-linecap="round"/>',
+              '<circle cx="66" cy="92" r="10.5" fill="url(#netDotGrad)"/>',
+              '<circle cx="63" cy="89" r="3.2" fill="#FFFFFF" fill-opacity=".85"/>',
+              '<g transform="translate(86, 16)">',
+                '<path d="M8 8L30 30M30 8L8 30" stroke="#1E3A8A" stroke-opacity=".28" stroke-width="11" stroke-linecap="round"/>',
+                '<path d="M8 6L30 28M30 6L8 28" stroke="url(#netCrossGrad)" stroke-width="9.5" stroke-linecap="round"/>',
+                '<path d="M9.5 5.2L15.5 11.2M24.5 5.2L30.5 11.2" stroke="#EFF6FF" stroke-width="2.2" stroke-linecap="round"/>',
+              '</g>',
+            '</svg>',
+            '<div class="net-3d-shadow"></div>',
+          '</div>',
+          '<h2 class="net-title">اینترنت قطع شده!</h2>',
+          '<p class="net-sub">لطفاً از برنامه خارج شوید و دوباره وارد شوید!</p>',
+        '</div>'
+      ].join('');
+
+      document.body.appendChild(wrap);
+      return wrap;
+    }
+
+    function setOfflineUI(isOffline){
+      var el = ensureOfflineView();
+      el.classList.toggle('show', !!isOffline);
+    }
+
+    if(navigator.onLine === false) setOfflineUI(true);
+    addEventListener('offline', function(){ setOfflineUI(true); });
+    addEventListener('online', function(){ setOfflineUI(false); });
+  })();
   if(window.visualViewport){var vv=visualViewport,fx=function(){D.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',fx);fx()}
 })();
 
