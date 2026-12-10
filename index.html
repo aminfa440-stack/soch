@@ -730,6 +730,10 @@ body{font-weight:400;letter-spacing:0}
             <option value="pill">کپسولی گرد</option>
             <option value="pill_3d">کپسولی ۳D</option>
             <option value="sticker">استیکری</option>
+            <option value="note">نوت (یادداشت)</option>
+            <option value="pixel">پیکسلی</option>
+            <option value="music">پخش‌کننده موزیک</option>
+            <option value="gold">طلایی</option>
             <option value="rounded">گوشه گرد</option>
             <option value="rect">مستطیل</option>
             <option value="leaf">برگ (قطری)</option>
@@ -1158,99 +1162,69 @@ body{font-weight:400;letter-spacing:0}
       wrap.setAttribute('aria-modal', 'true');
       wrap.setAttribute('aria-label', 'خطای اتصال اینترنت');
 
-      wrap.innerHTML = `
-        <style>
-          #${NET_ID}, #${NET_ID} *{box-sizing:border-box;font-family:"Vazirmatn","Vazir",system-ui,-apple-system,sans-serif!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
-          #${NET_ID}{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;background:#fff;color:#fff;overflow:hidden}
-          [data-theme="dark"] #${NET_ID}{background:#0A1128}
-          #${NET_ID}.show{display:flex;animation:netFade .3s ease-out both}
-          @keyframes netFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-          #${NET_ID} .net-top{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(32px,env(safe-area-inset-top)) 28px 28px;border-radius:0 0 44px 44px;overflow:hidden;background:radial-gradient(120% 60% at 85% 0%,rgba(147,197,253,.55) 0%,transparent 60%),linear-gradient(160deg,#3B82F6 0%,#1D4ED8 55%,#1E3A8A 100%)}
-          [data-theme="dark"] #${NET_ID} .net-top{background:radial-gradient(120% 60% at 85% 0%,rgba(96,165,250,.35) 0%,transparent 60%),linear-gradient(160deg,#1E40AF 0%,#172554 58%,#0B1534 100%)}
-          #${NET_ID} .net-top::before,#${NET_ID} .net-top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
-          #${NET_ID} .net-top::before{width:260px;height:260px;top:-90px;left:-80px}
-          #${NET_ID} .net-top::after{width:180px;height:180px;bottom:-60px;right:-50px}
-
-          #${NET_ID} .net-icon{position:relative;z-index:2;width:190px;height:172px;margin-bottom:26px;animation:netFloat 3.4s ease-in-out infinite}
-          #${NET_ID} .net-icon svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(8,20,70,.35))}
-          @keyframes netFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-          #${NET_ID} .net-ground{position:absolute;left:50%;bottom:-6px;width:96px;height:14px;margin-left:-48px;border-radius:50%;background:radial-gradient(ellipse,rgba(8,20,70,.45) 0%,transparent 72%);animation:netShad 3.4s ease-in-out infinite}
-          @keyframes netShad{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.78);opacity:.5}}
-
-          #${NET_ID} .net-title{position:relative;z-index:2;margin:0 0 10px;font-size:1.7rem;font-weight:800;line-height:1.5;color:#fff}
-          #${NET_ID} .net-sub{position:relative;z-index:2;margin:0;max-width:320px;text-wrap:balance;font-size:1rem;font-weight:500;line-height:1.9;color:rgba(255,255,255,.84)}
-
-          #${NET_ID} .net-bottom{height:104px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:9px}
-          #${NET_ID} .net-bottom i{width:9px;height:9px;border-radius:50%;background:#2563EB;animation:netDot 1.2s ease-in-out infinite}
-          [data-theme="dark"] #${NET_ID} .net-bottom i{background:#60A5FA}
-          #${NET_ID} .net-bottom i:nth-child(2){animation-delay:.18s}
-          #${NET_ID} .net-bottom i:nth-child(3){animation-delay:.36s}
-          @keyframes netDot{0%,80%,100%{transform:scale(.6);opacity:.35}40%{transform:scale(1.15);opacity:1}}
-        </style>
-
-        <div class="net-top">
-          <div class="net-icon" aria-hidden="true">
-            <svg viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="nwArc" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="100%" stop-color="#BFDBFE"/>
-                </linearGradient>
-                <radialGradient id="nwDot" cx="35%" cy="30%" r="75%">
-                  <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="55%" stop-color="#BFDBFE"/>
-                  <stop offset="100%" stop-color="#60A5FA"/>
-                </radialGradient>
-                <radialGradient id="nwBadge" cx="35%" cy="28%" r="80%">
-                  <stop offset="0%" stop-color="#FCA5A5"/>
-                  <stop offset="50%" stop-color="#EF4444"/>
-                  <stop offset="100%" stop-color="#991B1B"/>
-                </radialGradient>
-              </defs>
-
-              <!-- عمق (سایه‌ی ضخامت) -->
-              <g stroke="#1E3A8A" stroke-opacity=".5" stroke-width="14" stroke-linecap="round" transform="translate(0 7)">
-                <path d="M20.6 58.6A84 84 0 0 1 139.4 58.6"/>
-                <path d="M39 77A58 58 0 0 1 121 77"/>
-                <path d="M57.4 95.4A32 32 0 0 1 102.6 95.4"/>
-              </g>
-              <circle cx="80" cy="125" r="11" fill="#1E3A8A" fill-opacity=".5"/>
-
-              <!-- بدنه‌ی اصلی وای‌فای -->
-              <g stroke="url(#nwArc)" stroke-width="14" stroke-linecap="round">
-                <path d="M20.6 58.6A84 84 0 0 1 139.4 58.6"/>
-                <path d="M39 77A58 58 0 0 1 121 77"/>
-                <path d="M57.4 95.4A32 32 0 0 1 102.6 95.4"/>
-              </g>
-              <!-- براق‌شدگی -->
-              <g stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round" transform="translate(0 -3)">
-                <path d="M30 56A80 80 0 0 1 80 38"/>
-                <path d="M47 75A55 55 0 0 1 80 62"/>
-              </g>
-              <circle cx="80" cy="118" r="11" fill="url(#nwDot)"/>
-              <ellipse cx="76.5" cy="113.5" rx="3.6" ry="2.6" fill="#fff" fill-opacity=".9"/>
-
-              <!-- نشان قطع اتصال -->
-              <circle cx="122" cy="116" r="21" fill="#7F1D1D" fill-opacity=".55"/>
-              <circle cx="122" cy="110" r="21" fill="url(#nwBadge)"/>
-              <ellipse cx="114" cy="99" rx="9" ry="5" fill="#fff" fill-opacity=".38" transform="rotate(-28 114 99)"/>
-              <g stroke="#7F1D1D" stroke-opacity=".45" stroke-width="6.5" stroke-linecap="round" transform="translate(0 2)">
-                <path d="M114 102L130 118M130 102L114 118"/>
-              </g>
-              <g stroke="#fff" stroke-width="6" stroke-linecap="round">
-                <path d="M114 102L130 118M130 102L114 118"/>
-              </g>
-            </svg>
-            <div class="net-ground"></div>
-          </div>
-
-          <h2 class="net-title">اینترنت قطع شده!</h2>
-          <p class="net-sub">لطفاً از برنامه خارج شوید و دوباره وارد شوید!</p>
-        </div>
-
-        <div class="net-bottom" aria-hidden="true"><i></i><i></i><i></i></div>
-      `;
+      wrap.innerHTML = [
+        '<style>',
+        '#'+NET_ID+', #'+NET_ID+' *{box-sizing:border-box;font-family:"Vazirmatn",system-ui,-apple-system,sans-serif!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}',
+        '#'+NET_ID+'{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 82% 14%,rgba(147,197,253,.42),transparent 48%),linear-gradient(180deg,#F5F9FF 0%,#E8F1FF 100%);color:#0F172A;overflow:hidden}',
+        '[data-theme="dark"] #'+NET_ID+'{background:radial-gradient(circle at 82% 14%,rgba(59,130,246,.22),transparent 48%),linear-gradient(180deg,#081026 0%,#0E1938 100%);color:#F1F5F9}',
+        '#'+NET_ID+'.show{display:flex;animation:netFade .25s ease-out both}',
+        '@keyframes netFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
+        '#'+NET_ID+' .net-box{width:100%;max-width:390px;background:rgba(255,255,255,.92);border:1px solid rgba(37,99,235,.14);border-radius:26px;padding:34px 24px 28px;text-align:center;box-shadow:0 24px 60px -24px rgba(15,40,110,.26)}',
+        '[data-theme="dark"] #'+NET_ID+' .net-box{background:rgba(16,26,56,.92);border-color:rgba(124,156,232,.18);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}',
+        '#'+NET_ID+' .net-3d-wrap{position:relative;width:132px;height:112px;margin:0 auto 22px;display:grid;place-items:center;animation:netFloat 3.4s ease-in-out infinite}',
+        '@keyframes netFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}',
+        '#'+NET_ID+' .net-3d-shadow{position:absolute;bottom:4px;width:78px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(29,78,216,.34) 0%,rgba(29,78,216,0) 72%);transform:scale(.95);animation:netShad 3.4s ease-in-out infinite}',
+        '@keyframes netShad{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(.82);opacity:.5}}',
+        '#'+NET_ID+' .net-3d-svg{position:relative;z-index:2;width:124px;height:104px;overflow:visible;filter:drop-shadow(0 12px 18px rgba(29,78,216,.26))}',
+        '#'+NET_ID+' .net-title{font-size:1.35rem;font-weight:800;line-height:1.5;color:#1D4ED8;margin:0 0 10px}',
+        '[data-theme="dark"] #'+NET_ID+' .net-title{color:#60A5FA}',
+        '#'+NET_ID+' .net-sub{font-size:.96rem;font-weight:500;line-height:1.85;color:#475569;margin:0}',
+        '[data-theme="dark"] #'+NET_ID+' .net-sub{color:#CBD5E1}',
+        '</style>',
+        '<div class="net-box">',
+          '<div class="net-3d-wrap" aria-hidden="true">',
+            '<svg class="net-3d-svg" viewBox="0 0 140 116" fill="none" xmlns="http://www.w3.org/2000/svg">',
+              '<defs>',
+                '<linearGradient id="netArcMain" x1="16" y1="22" x2="108" y2="88" gradientUnits="userSpaceOnUse">',
+                  '<stop offset="0%" stop-color="#60A5FA"/>',
+                  '<stop offset="55%" stop-color="#2563EB"/>',
+                  '<stop offset="100%" stop-color="#1E40AF"/>',
+                '</linearGradient>',
+                '<linearGradient id="netArcGlow" x1="20" y1="24" x2="104" y2="82" gradientUnits="userSpaceOnUse">',
+                  '<stop offset="0%" stop-color="#BFDBFE" stop-opacity=".9"/>',
+                  '<stop offset="100%" stop-color="#3B82F6" stop-opacity=".1"/>',
+                '</linearGradient>',
+                '<linearGradient id="netCrossGrad" x1="88" y1="20" x2="126" y2="58" gradientUnits="userSpaceOnUse">',
+                  '<stop offset="0%" stop-color="#38BDF8"/>',
+                  '<stop offset="50%" stop-color="#2563EB"/>',
+                  '<stop offset="100%" stop-color="#1D4ED8"/>',
+                '</linearGradient>',
+                '<radialGradient id="netDotGrad" cx="35%" cy="30%" r="70%">',
+                  '<stop offset="0%" stop-color="#93C5FD"/>',
+                  '<stop offset="45%" stop-color="#2563EB"/>',
+                  '<stop offset="100%" stop-color="#172554"/>',
+                '</radialGradient>',
+              '</defs>',
+              '<path d="M22 44C46 22 86 22 110 44" stroke="url(#netArcGlow)" stroke-width="15" stroke-linecap="round"/>',
+              '<path d="M22 42C46 20 86 20 110 42" stroke="url(#netArcMain)" stroke-width="11" stroke-linecap="round"/>',
+              '<path d="M35 60C52 44 80 44 97 60" stroke="url(#netArcGlow)" stroke-width="14" stroke-linecap="round"/>',
+              '<path d="M35 58C52 42 80 42 97 58" stroke="url(#netArcMain)" stroke-width="10.5" stroke-linecap="round"/>',
+              '<path d="M48 76C59 66 73 66 84 76" stroke="url(#netArcGlow)" stroke-width="13" stroke-linecap="round"/>',
+              '<path d="M48 74C59 64 73 64 84 74" stroke="url(#netArcMain)" stroke-width="10" stroke-linecap="round"/>',
+              '<circle cx="66" cy="92" r="10.5" fill="url(#netDotGrad)"/>',
+              '<circle cx="63" cy="89" r="3.2" fill="#FFFFFF" fill-opacity=".85"/>',
+              '<g transform="translate(86, 16)">',
+                '<path d="M8 8L30 30M30 8L8 30" stroke="#1E3A8A" stroke-opacity=".28" stroke-width="11" stroke-linecap="round"/>',
+                '<path d="M8 6L30 28M30 6L8 28" stroke="url(#netCrossGrad)" stroke-width="9.5" stroke-linecap="round"/>',
+                '<path d="M9.5 5.2L15.5 11.2M24.5 5.2L30.5 11.2" stroke="#EFF6FF" stroke-width="2.2" stroke-linecap="round"/>',
+              '</g>',
+            '</svg>',
+            '<div class="net-3d-shadow"></div>',
+          '</div>',
+          '<h2 class="net-title">اینترنت قطع شده!</h2>',
+          '<p class="net-sub">لطفاً از برنامه خارج شوید و دوباره وارد شوید!</p>',
+        '</div>'
+      ].join('');
 
       document.body.appendChild(wrap);
       return wrap;
@@ -1386,6 +1360,190 @@ function createPattern(patternType, colorHex){
   return ctx.createPattern(p,'repeat');
 }
 
+/* ---------- برچسب‌های کارتی: نوت / پیکسلی / موزیک / طلایی ---------- */
+const MUSIC_CAPTION = 'by storyou';   // متنی که بالای کارت موزیک نوشته می‌شود
+const LATIN_FONT = 'Roboto, Vazirmatn, "Helvetica Neue", Arial, sans-serif';
+
+function mixHex(hex, target, t){
+  const parse = h=>{
+    h = String(h||'#000000').replace('#','');
+    if(h.length===3) h = h.split('').map(ch=>ch+ch).join('');
+    const n = parseInt(h,16)||0;
+    return [(n>>16)&255,(n>>8)&255,n&255];
+  };
+  const a = parse(hex), b = parse(target);
+  return 'rgb(' + a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',') + ')';
+}
+
+function drawSpeaker(c, cx, cy, u, waves){
+  c.beginPath();
+  c.moveTo(cx-0.15*u, cy-0.07*u); c.lineTo(cx-0.07*u, cy-0.07*u); c.lineTo(cx+0.04*u, cy-0.17*u);
+  c.lineTo(cx+0.04*u, cy+0.17*u); c.lineTo(cx-0.07*u, cy+0.07*u); c.lineTo(cx-0.15*u, cy+0.07*u);
+  c.closePath();
+  c.lineJoin = 'round'; c.lineWidth = 0.035*u; c.fill(); c.stroke();
+  c.lineCap = 'round'; c.lineWidth = 0.04*u;
+  for(let k=1;k<=waves;k++){
+    c.beginPath(); c.arc(cx+0.04*u, cy, 0.07*u+k*0.07*u, -0.75, 0.75); c.stroke();
+  }
+}
+
+function drawTriangles(c, cx, cy, f, dir){
+  const w = 0.43*f, h = 0.32*f;
+  c.lineJoin = 'round'; c.lineWidth = 0.07*f;
+  for(let k=0;k<2;k++){
+    const s0 = cx - w + k*w;
+    c.beginPath();
+    if(dir>0){ c.moveTo(s0, cy-h); c.lineTo(s0+w, cy); c.lineTo(s0, cy+h); }
+    else     { c.moveTo(s0+w, cy-h); c.lineTo(s0, cy); c.lineTo(s0+w, cy+h); }
+    c.closePath(); c.fill(); c.stroke();
+  }
+}
+
+function drawNoteCard(c, s, f, x, y, W, H, hh){
+  const r = f*0.2, gold = '#e8a90f';
+  c.save();
+  c.globalAlpha = s.opacity * s.badgeOpacity;
+  c.fillStyle = s.colors.badge;
+  c.beginPath(); c.roundRect(x, y, W, H, r); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.07)';
+  c.beginPath(); c.roundRect(x, y, W, hh, [r,r,0,0]); c.fill();
+  c.restore();
+
+  c.save();
+  c.globalAlpha = s.opacity;
+  c.direction = 'ltr';
+  try{ c.letterSpacing = '0px'; }catch(e){}
+  c.strokeStyle = gold; c.fillStyle = gold;
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = f*0.05;
+  const cy = y + hh/2;
+  // دکمه‌ی برگشت
+  c.beginPath(); c.moveTo(x+f*0.84, cy-f*0.2); c.lineTo(x+f*0.62, cy); c.lineTo(x+f*0.84, cy+f*0.2); c.stroke();
+  // Notes / Done
+  c.font = '500 ' + (f*0.33) + 'px ' + LATIN_FONT;
+  c.textBaseline = 'middle';
+  c.textAlign = 'left';  c.fillText('Notes', x+f*1.22, cy+f*0.01);
+  c.textAlign = 'right'; c.fillText('Done', x+W-f*0.4, cy+f*0.01);
+  // دایره‌ی سه‌نقطه
+  const ex = x + W - f*2.73;
+  c.lineWidth = f*0.04;
+  c.beginPath(); c.arc(ex, cy, f*0.245, 0, Math.PI*2); c.stroke();
+  for(let k=-1;k<=1;k++){ c.beginPath(); c.arc(ex+k*f*0.105, cy, f*0.034, 0, Math.PI*2); c.fill(); }
+  // آیکن اشتراک‌گذاری
+  const sx = x + W - f*1.82, L = sx-f*0.2, R = sx+f*0.2, T = cy-f*0.02, B = cy+f*0.27, rr = f*0.06;
+  c.lineWidth = f*0.045;
+  c.beginPath();
+  c.moveTo(sx-f*0.09, T); c.lineTo(L+rr, T); c.quadraticCurveTo(L, T, L, T+rr);
+  c.lineTo(L, B-rr); c.quadraticCurveTo(L, B, L+rr, B);
+  c.lineTo(R-rr, B); c.quadraticCurveTo(R, B, R, B-rr);
+  c.lineTo(R, T+rr); c.quadraticCurveTo(R, T, R-rr, T); c.lineTo(sx+f*0.09, T);
+  c.stroke();
+  c.beginPath(); c.moveTo(sx, cy+f*0.12); c.lineTo(sx, cy-f*0.29); c.stroke();
+  c.beginPath(); c.moveTo(sx-f*0.1, cy-f*0.19); c.lineTo(sx, cy-f*0.29); c.lineTo(sx+f*0.1, cy-f*0.19); c.stroke();
+  c.restore();
+}
+
+function drawMusicCard(c, s, f, x, y, W, H, barY){
+  const col = s.colors.text;
+  c.save();
+  c.globalAlpha = s.opacity * s.badgeOpacity;
+  c.fillStyle = s.colors.badge;
+  c.beginPath(); c.roundRect(x, y, W, H, f*0.64); c.fill();
+  c.restore();
+
+  c.save();
+  c.globalAlpha = s.opacity;
+  c.fillStyle = col; c.strokeStyle = col;
+  c.direction = 'ltr';
+  try{ c.letterSpacing = '0px'; }catch(e){}
+  const cx = x + W/2;
+  c.textBaseline = 'middle';
+  // عنوان بالای کارت
+  c.textAlign = 'center';
+  c.globalAlpha = s.opacity * 0.78;
+  c.font = '400 ' + (f*0.33) + 'px ' + LATIN_FONT;
+  c.fillText(MUSIC_CAPTION, cx, y + f*0.62);
+  c.globalAlpha = s.opacity;
+  // نوار پیشرفت
+  const x1 = x + f*0.62, x2 = x + W - f*0.62, by = y + barY;
+  c.lineCap = 'round'; c.lineWidth = f*0.07;
+  c.beginPath(); c.moveTo(x1, by); c.lineTo(x2, by); c.stroke();
+  c.beginPath(); c.arc(x1+(x2-x1)*0.4, by, f*0.095, 0, Math.PI*2); c.fill();
+  // زمان‌ها
+  c.font = '400 ' + (f*0.31) + 'px ' + LATIN_FONT;
+  c.textAlign = 'left';  c.fillText('2:00',  x1, by+f*0.55);
+  c.textAlign = 'right'; c.fillText('-2:52', x2, by+f*0.55);
+  // کنترل‌ها
+  const cy = by + f*1.32, off = (x2-x1)*0.295;
+  drawTriangles(c, cx-off, cy, f, -1);
+  const bw = f*0.22, gap = f*0.1, bh = f*0.7;
+  c.beginPath();
+  c.roundRect(cx-gap/2-bw, cy-bh/2, bw, bh, f*0.04);
+  c.roundRect(cx+gap/2,    cy-bh/2, bw, bh, f*0.04);
+  c.fill();
+  drawTriangles(c, cx+off, cy, f, 1);
+  // صدا
+  const vy = by + f*2.27, sx1 = x + f*1.32, sx2 = x + W - f*1.32;
+  c.lineCap = 'round'; c.lineWidth = f*0.07;
+  c.beginPath(); c.moveTo(sx1, vy); c.lineTo(sx2, vy); c.stroke();
+  c.beginPath(); c.arc(sx1+(sx2-sx1)*0.64, vy, f*0.18, 0, Math.PI*2); c.fill();
+  drawSpeaker(c, x+f*0.8, vy, f*1.1, 1);
+  drawSpeaker(c, x+W-f*0.8, vy, f*1.1, 2);
+  c.restore();
+}
+
+function drawPixelBubble(c, s, f, cx, textW, textH){
+  const p = Math.max(2, Math.round(f*0.09));
+  let W = textW + f*0.5 + 2*p, H = textH + f*1.1 + 2*p;
+  W = Math.max(Math.round(W/p), 9)*p; H = Math.round(H/p)*p;
+  const x = Math.round(cx - W/2), y = Math.round(-H/2);
+  const tx = x + Math.min(12*p, W - 8*p), yb = y + H;
+  const poly = pts=>{ c.beginPath(); pts.forEach((q,i)=>{ if(i) c.lineTo(q[0],q[1]); else c.moveTo(q[0],q[1]); }); c.closePath(); };
+  const outer = (ox,oy)=>[
+    [x+2*p+ox,y+oy],[x+W-2*p+ox,y+oy],[x+W-2*p+ox,y+p+oy],[x+W-p+ox,y+p+oy],[x+W-p+ox,y+2*p+oy],[x+W+ox,y+2*p+oy],
+    [x+W+ox,y+H-2*p+oy],[x+W-p+ox,y+H-2*p+oy],[x+W-p+ox,y+H-p+oy],[x+W-2*p+ox,y+H-p+oy],[x+W-2*p+ox,y+H+oy],
+    [x+2*p+ox,y+H+oy],[x+2*p+ox,y+H-p+oy],[x+p+ox,y+H-p+oy],[x+p+ox,y+H-2*p+oy],[x+ox,y+H-2*p+oy],
+    [x+ox,y+2*p+oy],[x+p+ox,y+2*p+oy],[x+p+ox,y+p+oy],[x+2*p+ox,y+p+oy]
+  ];
+  const inner = [
+    [x+2*p,y+p],[x+W-2*p,y+p],[x+W-2*p,y+2*p],[x+W-p,y+2*p],[x+W-p,y+H-2*p],[x+W-2*p,y+H-2*p],
+    [x+W-2*p,y+H-p],[x+2*p,y+H-p],[x+2*p,y+H-2*p],[x+p,y+H-2*p],[x+p,y+2*p],[x+2*p,y+2*p]
+  ];
+  const tailOuter = ox=>{ for(let r=0;r<4;r++) c.fillRect(tx+ox, yb+r*p+ox, (5-r)*p, p); };
+
+  c.save();
+  c.globalAlpha = s.opacity * s.badgeOpacity;
+  // سایه‌ی پیکسلی (هم‌رنگ زمینه‌ی برچسب)
+  c.fillStyle = s.colors.badge;
+  poly(outer(p,p)); c.fill(); tailOuter(p);
+  // حاشیه
+  c.fillStyle = s.colors.text;
+  poly(outer(0,0)); c.fill(); tailOuter(0);
+  // داخل
+  c.fillStyle = s.colors.badge;
+  poly(inner); c.fill();
+  c.fillRect(tx+p, y+H-p, 3*p, p);
+  c.fillRect(tx+p, yb,     3*p, p);
+  c.fillRect(tx+p, yb+p,   2*p, p);
+  c.fillRect(tx+p, yb+2*p, p,   p);
+  c.restore();
+  return 0;
+}
+
+// کارت را دور بلوک متن می‌کشد و مقدار جابه‌جایی عمودی متن را برمی‌گرداند
+function drawCardSticker(c, s, f, textW, textH, cx){
+  if(s.badgeStyle==='pixel') return drawPixelBubble(c, s, f, cx, textW, textH);
+  const W = Math.max(textW + f*2.2, f*5.8), x = cx - W/2;
+  if(s.badgeStyle==='music'){
+    const top = f*1.05, R = Math.max(f*2.5, textH + f*1.1);
+    const barY = top + R + f*0.22, H = barY + f*3.09, y = -H/2;
+    drawMusicCard(c, s, f, x, y, W, H, barY);
+    return y + top + R/2 - f*0.1;
+  }
+  const hh = f, bodyH = Math.max(f*3.45, textH + f*2.1), H = hh + bodyH, y = -H/2;
+  drawNoteCard(c, s, f, x, y, W, H, hh);
+  return y + hh + bodyH/2 + f*0.08;
+}
+
 /* ---------- Core draw routine (shared by main canvas + mini previews) ---------- */
 function drawScene(targetCtx, w, h, s, scaleFactor){
   targetCtx.clearRect(0,0,w,h);
@@ -1419,14 +1577,26 @@ function drawScene(targetCtx, w, h, s, scaleFactor){
   const paddingX = fontSize * s.badgePadding;
   const paddingY = fontSize * 0.18;
 
+  // برچسب‌های کارتی (نوت / پیکسلی / موزیک)
+  const isCard = (s.badgeStyle==='note' || s.badgeStyle==='pixel' || s.badgeStyle==='music');
+  let cardShiftY = 0;
+  if(isCard){
+    let maxW = 0;
+    lines.forEach(line=>{ maxW = Math.max(maxW, targetCtx.measureText(line || " ").width); });
+    let blockCx = centerX;
+    if(s.align===1) blockCx = centerX - maxW/2;
+    if(s.align===2) blockCx = centerX + maxW/2;
+    cardShiftY = drawCardSticker(targetCtx, s, fontSize, maxW, totalHeight, blockCx);
+  }
+
   // badges
-  if(s.badgeStyle !== 'none' && s.badgeStyle !== 'sticker'){
+  if(s.badgeStyle !== 'none' && s.badgeStyle !== 'sticker' && !isCard){
     lines.forEach((line,i)=>{
       const metrics = targetCtx.measureText(line || " ");
       const textWidth = metrics.width;
       const y = startY + i*lineHeight;
       const boxW = textWidth + paddingX*2;
-      const boxH = fontSize + paddingY*2;
+      const boxH = (s.badgeStyle==='gold') ? fontSize*1.22 : fontSize + paddingY*2;
       let boxX = centerX - boxW/2;
       if(s.align===1) boxX = centerX - boxW;
       if(s.align===2) boxX = centerX;
@@ -1435,7 +1605,33 @@ function drawScene(targetCtx, w, h, s, scaleFactor){
       targetCtx.save();
       targetCtx.globalAlpha = s.opacity * s.badgeOpacity;
 
-      if(s.badgeStyle === 'pill_3d'){
+      if(s.badgeStyle === 'gold'){
+        const base = s.colors.badge;
+        const gh = targetCtx.createLinearGradient(boxX, 0, boxX+boxW, 0);
+        gh.addColorStop(0,    mixHex(base,'#000000',0.42));
+        gh.addColorStop(0.16, mixHex(base,'#000000',0.05));
+        gh.addColorStop(0.36, mixHex(base,'#ffffff',0.38));
+        gh.addColorStop(0.62, mixHex(base,'#000000',0.02));
+        gh.addColorStop(0.86, mixHex(base,'#000000',0.22));
+        gh.addColorStop(1,    mixHex(base,'#000000',0.42));
+        targetCtx.shadowColor = 'rgba(0,0,0,0.65)';
+        targetCtx.shadowBlur = fontSize*0.38;
+        targetCtx.shadowOffsetY = fontSize*0.05;
+        targetCtx.fillStyle = gh;
+        targetCtx.beginPath(); targetCtx.roundRect(boxX, boxY, boxW, boxH, boxH/2); targetCtx.fill();
+        targetCtx.shadowColor = 'rgba(0,0,0,0)'; targetCtx.shadowBlur = 0; targetCtx.shadowOffsetY = 0;
+        const gv = targetCtx.createLinearGradient(0, boxY, 0, boxY+boxH);
+        gv.addColorStop(0,'rgba(255,255,255,0.16)'); gv.addColorStop(0.5,'rgba(255,255,255,0)'); gv.addColorStop(1,'rgba(0,0,0,0.14)');
+        targetCtx.fillStyle = gv; targetCtx.fill();
+        if(i===0){
+          targetCtx.globalAlpha = s.opacity;
+          targetCtx.fillStyle = '#ffffff';
+          const cw = Math.max(2, fontSize*0.045);
+          targetCtx.beginPath();
+          targetCtx.roundRect(boxX + fontSize*0.16 - cw/2, y - fontSize*0.97, cw, fontSize*1.94, cw/2);
+          targetCtx.fill();
+        }
+      } else if(s.badgeStyle === 'pill_3d'){
         const sOffset = fontSize*0.12;
         targetCtx.fillStyle = s.colors.shadow || '#000000';
         targetCtx.beginPath(); targetCtx.roundRect(boxX+sOffset, boxY+sOffset, boxW, boxH, boxH/2); targetCtx.fill();
@@ -1468,6 +1664,8 @@ function drawScene(targetCtx, w, h, s, scaleFactor){
     lines.forEach((line,i)=>{ const y=startY+i*lineHeight; targetCtx.strokeText(line,centerX,y); targetCtx.fillText(line,centerX,y); });
     targetCtx.restore();
   }
+
+  if(cardShiftY) targetCtx.translate(0, cardShiftY);
 
   // shadow offset (from angle+intensity plus manual offsets)
   const rad = s.shadowAngle * Math.PI/180;
@@ -2058,6 +2256,10 @@ const PRESETS = [
   { key:'retro_stripes', title:'رترو راه‌راه', apply:s=>{ s.badgeStyle='rect'; s.badgePattern='stripes'; s.colors.badge='#e65100'; s.colors.text='#ffffff'; s.badgeOpacity=0.85; } },
   { key:'leaf_green', title:'برگ مدرن', apply:s=>{ s.badgeStyle='leaf'; s.badgePattern='dots'; s.colors.badge='#2e7d32'; s.colors.text='#ffffff'; s.badgeOpacity=0.9; } },
   { key:'cut_modern', title:'کج استایلیش', apply:s=>{ s.badgeStyle='cut'; s.badgePattern='none'; s.colors.badge='#d81b60'; s.colors.text='#ffffff'; s.badgeOpacity=1; } },
+  { key:'note_card', title:'نوت', pv:15, apply:s=>{ s.badgeStyle='note'; s.badgePattern='none'; s.colors.badge='#70163d'; s.colors.text='#ffffff'; s.badgeOpacity=1; s.fontSize=Math.min(s.fontSize,40); s.shadowEnabled=false; s.strokeEnabled=false; s.cardPreset=true; } },
+  { key:'pixel_bubble', title:'پیکسلی', pv:22, apply:s=>{ s.badgeStyle='pixel'; s.badgePattern='none'; s.colors.badge='#ffffff'; s.colors.text='#000000'; s.badgeOpacity=1; s.fontSize=Math.min(s.fontSize,40); s.shadowEnabled=false; s.strokeEnabled=false; s.cardPreset=true; } },
+  { key:'music_card', title:'موزیک', pv:13, apply:s=>{ s.badgeStyle='music'; s.badgePattern='none'; s.colors.badge='#851b49'; s.colors.text='#ffffff'; s.badgeOpacity=1; s.fontSize=Math.min(s.fontSize,40); s.shadowEnabled=false; s.strokeEnabled=false; s.cardPreset=true; } },
+  { key:'gold_pill', title:'طلایی', pv:22, apply:s=>{ s.badgeStyle='gold'; s.badgePattern='none'; s.colors.badge='#dfae45'; s.colors.text='#000000'; s.badgeOpacity=1; s.badgePadding=0.28; s.fontSize=Math.min(s.fontSize,40); s.shadowEnabled=false; s.strokeEnabled=false; s.cardPreset=true; } },
 ];
 
 const presetContainer = document.getElementById('tabContentBeauty');
@@ -2094,6 +2296,7 @@ function drawPresetPreviews(){
     previewState.scale=1; previewState.hScale=1; previewState.vScale=1; previewState.letterSpacing=0;
     previewState.fontSize = 22;
     if(preset.apply) preset.apply(previewState);
+    if(preset.pv) previewState.fontSize = preset.pv;
     drawScene(mc.getContext('2d'), mc.width, mc.height, previewState, 0.5);
   });
 }
@@ -2102,6 +2305,10 @@ function selectPreset(key, element){
   document.querySelectorAll('#fs .preset-card').forEach(c=>c.classList.remove('active'));
   element.classList.add('active');
   const preset = PRESETS.find(p=>p.key===key);
+  if(state.cardPreset){
+    state.shadowEnabled = baseState.shadowEnabled; state.strokeEnabled = baseState.strokeEnabled;
+    state.badgePadding = baseState.badgePadding; state.cardPreset = false;
+  }
   if(preset && preset.apply) preset.apply(state);
   else if(key==='custom'){ state.badgeStyle='none'; state.badgePattern='none'; }
   syncControlsFromState();
